@@ -182,7 +182,7 @@ export async function enqueue(ctx: common.UIAbilityContext, clip: Clip, jobs: Jo
 
 export async function cacheComments(job: Job): Promise<string> {
   const path = job.path + '.xml'
-  if (fs.accessSync(path)) return fs.readTextSync(path)
+  if (await fs.access(path)) return fs.readText(path)
   const xml = await comments(job.cid)
   if (fs.accessSync(job.path)) write(path, xml)
   return xml
